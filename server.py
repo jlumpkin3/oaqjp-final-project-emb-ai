@@ -14,10 +14,10 @@ def render_index_page():
 @app.route("/emotionDetector")
 def detect_emotion():
     text_to_analyze = request.args.get("textToAnalyze", "")
-    if not text_to_analyze.strip():
-        return jsonify({"error": "Please provide text to analyze."}), 400
-
-    return jsonify(emotion_detector(text_to_analyze))
+    result = emotion_detector(text_to_analyze)
+    if result["dominant_emotion"] is None:
+        return "Invalid text! Please try again!"
+    return jsonify(result)
 
 
 if __name__ == "__main__":
