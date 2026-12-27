@@ -1,3 +1,5 @@
+"""Flask application for the emotion detection service."""
+
 from flask import Flask, jsonify, render_template, request
 
 from EmotionDetection import emotion_detector
@@ -8,11 +10,13 @@ app = Flask(__name__)
 
 @app.route("/")
 def render_index_page():
+    """Render the emotion detection page."""
     return render_template("index.html")
 
 
 @app.route("/emotionDetector")
 def detect_emotion():
+    """Analyze submitted text and return its emotion scores."""
     text_to_analyze = request.args.get("textToAnalyze", "")
     result = emotion_detector(text_to_analyze)
     if result["dominant_emotion"] is None:
